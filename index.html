@@ -116,11 +116,11 @@ body{margin:0}html{scroll-behavior:smooth}
 #pm details[open] summary::after{transform:rotate(-135deg);top:28px}
 #pm details p{padding:0 40px 18px 0;color:var(--soft);max-width:60ch}
 
-#pm .zay{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:28px 64px;align-items:center}
-#pm .spec dl{margin:0 0 18px;border-top:1px solid var(--line)}
-#pm .spec dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+#pm .zay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:28px 64px;align-items:center}
+#pm .spec p a,#pm footer a:not(.logo){text-decoration:underline!important}#pm .spec dl{margin:20px 0 14px;border-top:1px solid var(--line)}
+#pm .spec dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
 #pm .spec dt{color:var(--soft)}#pm .spec dd{margin:0;font-weight:600}
-#pm .who{margin-top:18px;font-size:15px}
+#pm .who{margin-top:6px;font-size:15px}
 #pm input,#pm textarea{-webkit-user-select:text;user-select:text}
 #pm footer{border-top:1px solid var(--line);padding-block:26px;font-size:15px}
 #pm footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
@@ -248,17 +248,15 @@ body{margin:0}html{scroll-behavior:smooth}
   </div>
 </div></section>
 
-<section class="sec" id="zayavka"><div class="wrap">
-  <h2>Вызовите замерщика</h2>
-  <p class="soft lead">Всё, что вы выбрали на сайте, уже в заявке. Замерщик приедет подготовленным.</p>
-  <div class="zay">
-    <div class="spec">
-      <dl id="spec"></dl>
-      <p class="soft">Хотите поменять? Вернитесь к <a href="#raschet">рулетке</a>, <a href="#fasady">цвету</a> или <a href="#tehnika">технике</a>.</p>
-    </div>
-    <div class="slot" id="slot"><a class="btn" id="zlink" href="https://irinamaster.com/kuhnya#zayavka">Отправить заявку</a></div>
+<section class="sec" id="zayavka"><div class="wrap zay">
+  <div class="spec">
+    <h2>Вызовите замерщика</h2>
+    <p class="soft lead">Всё, что вы выбрали на сайте, уже в заявке.</p>
+    <dl id="spec"></dl>
+    <p class="soft">Хотите поменять? Вернитесь к <a href="#raschet">рулетке</a>, <a href="#fasady">цвету</a> или <a href="#tehnika">технике</a>.</p>
+    <p class="soft who">Заявки принимает студия «Мастер»: «Твоя кухня» – сайт из её портфолио.</p>
   </div>
-  <p class="soft who">Заявки принимает студия «Мастер»: «Твоя кухня» – сайт из её портфолио.</p>
+  <div class="slot" id="slot"><a class="btn" id="zlink" href="https://irinamaster.com/kuhnya#zayavka">Отправить заявку</a></div>
 </div></section>
 </main>
 
@@ -342,7 +340,7 @@ document.addEventListener('keydown',function(e){if(!pole(e)&&(e.ctrlKey||e.metaK
 #pm .zf .t-input-group{margin:0 0 10px!important;padding:0!important}
 #pm .zf .t-input-title{font:600 1rem/1.3 Geologica,sans-serif!important;color:#1F5640!important;padding:0 0 5px!important;margin:0!important;text-align:left!important}
 #pm .zf .t-input{font:400 1rem/1.3 Geologica,sans-serif!important;color:#1F5640!important;background:#fff!important;border:2px solid #CFDDBF!important;border-radius:10px!important;height:44px!important;padding:0 16px!important;-webkit-user-select:text;user-select:text}
-#pm .zf textarea.t-input{height:112px!important;min-height:0!important;padding:8px 16px!important}
+#pm .zf textarea.t-input{height:88px!important;min-height:0!important;padding:8px 16px!important}
 #pm .zf .t-input:focus{border-color:#1F5640!important;outline:2px solid #1F5640;outline-offset:1px}
 #pm .zf .t-input::placeholder{color:#4A7060!important;opacity:1}
 #pm .zf .t-checkbox__control,#pm .zf .t-checkbox__control *{font:400 .9rem/1.4 Geologica,sans-serif!important;color:#1F5640!important;opacity:1!important}
@@ -367,7 +365,9 @@ pole('Contact','Телефон, почта или ник в Telegram','Как в
 var k=pole('Business','Ваша кухня','Длина стены, фасады, техника'),last='';
 function fill(){if(k&&(k.value===last||!k.value)){k.value=last=window.kuhnyaZakaz||''}}
 document.addEventListener('kuhnya',fill);fill();
-var s=r.querySelector('.t-submit');if(s&&!s.children.length)s.textContent='Отправить заявку';
+var s=r.querySelector('.t-submit');if(s){(s.querySelector('.t-btnflex__text,.t-submit__text')||s).textContent='Отправить заявку'}
+[].forEach.call(r.querySelectorAll('[data-success-message]'),function(e){e.setAttribute('data-success-message','Спасибо, заявка принята! Ответим в течение дня.')});
+[].forEach.call(r.querySelectorAll('.js-successbox'),function(e){if(e.textContent.trim())e.textContent='Спасибо, заявка принята! Ответим в течение дня.'});
 if(location.hash==='#zayavka')setTimeout(function(){document.getElementById('zayavka').scrollIntoView()},60)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put();
 })();
