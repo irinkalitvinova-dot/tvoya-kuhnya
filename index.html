@@ -116,17 +116,23 @@ body{margin:0}html{scroll-behavior:smooth}
 #pm details[open] summary::after{transform:rotate(-135deg);top:28px}
 #pm details p{padding:0 40px 18px 0;color:var(--soft);max-width:60ch}
 
+#pm .zay{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:28px 64px;align-items:center}
+#pm .spec dl{margin:0 0 18px;border-top:1px solid var(--line)}
+#pm .spec dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+#pm .spec dt{color:var(--soft)}#pm .spec dd{margin:0;font-weight:600}
+#pm .who{margin-top:18px;font-size:15px}
+#pm input,#pm textarea{-webkit-user-select:text;user-select:text}
 #pm footer{border-top:1px solid var(--line);padding-block:26px;font-size:15px}
 #pm footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
 #pm footer a:not(.logo){text-underline-offset:4px;padding:8px 0}
 @media(max-width:1000px){#pm .teh{grid-template-columns:minmax(0,1fr)}#pm .teh>div{display:contents}#pm .tehT{order:3;margin:0;min-height:6.3em}#pm .teh svg{max-height:none}#pm .plan{grid-template-columns:1fr 1fr}#pm .days{grid-column:1/-1}#pm nav{display:none}#pm .top .btn{margin-left:auto}
-  #pm .calc{grid-template-columns:1fr}#pm .works{grid-template-columns:1fr 1fr}#pm .qa{grid-template-columns:1fr}}
+  #pm .calc{grid-template-columns:1fr}#pm .works{grid-template-columns:1fr 1fr}#pm .qa,#pm .zay{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
   #pm .lg{display:none}#pm .sm{display:inline}#pm .logo{font-size:17px;gap:8px}#pm .top .wrap{gap:10px}#pm .top .btn{padding:8px 14px;font-size:15px}
   #pm .hero{height:auto;max-height:none;min-height:0}#pm .hero img{position:static;height:44svh;object-position:88% 60%}#pm .hero .wrap{height:auto;padding-block:26px 34px;gap:16px}#pm .hero p{font-size:17px}
   #pm .hero .btn{width:100%}
   #pm .wall{padding:14px 14px 16px;margin-inline:-6px}
-  #pm .side .btn{width:100%}
+  #pm .side .btn,#pm .slot .btn{width:100%}
   #pm .fas{height:auto;min-height:0;background:none}#pm .fas .pics{position:relative;height:46svh}#pm .plate{position:static;width:auto;border-radius:0;padding:22px var(--g)}
   #pm .works{grid-template-columns:1fr}#pm .works img{max-height:none}
   #pm .plan{grid-template-columns:minmax(0,1fr);gap:28px}#pm .first{justify-self:start}#pm .first b{display:inline-flex;margin-bottom:12px}
@@ -145,7 +151,7 @@ body{margin:0}html{scroll-behavior:smooth}
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="6" width="25" height="28" rx="8" fill="#1F5640"/><circle cx="14.5" cy="20" r="6.5" fill="#F6C21C"/><path d="M27 27h11v7H27z" fill="#F6C21C"/><path d="M30.5 27v3.5M34 27v2.5" stroke="#1F5640" stroke-width="1.6"/></svg>Твоя кухня</a>
   <nav aria-label="Разделы"><a href="#raschet">Расчёт</a><a href="#fasady">Фасады</a><a href="#kuhni">Кухни</a><a href="#tehnika">Техника</a><a href="#sroki">Сроки</a></nav>
-  <a class="btn" href="https://t.me/irina_master_sites_bot" target="_blank" rel="noopener"><span class="lg">Вызвать замерщика</span><span class="sm">На замер</span></a>
+  <a class="btn" href="#zayavka"><span class="lg">Вызвать замерщика</span><span class="sm">На замер</span></a>
 </div></header>
 
 <main id="top">
@@ -175,7 +181,7 @@ body{margin:0}html{scroll-behavior:smooth}
       <label class="opt"><input type="radio" name="m" value="1" checked style="--c:#B9CFA0">Эмаль<b>58 000 ₽ за метр</b></label>
       <label class="opt"><input type="radio" name="m" value="2" style="--c:#DDB67C">Шпон дуба<b>74 000 ₽ за метр</b></label>
     </fieldset>
-    <a class="btn" href="https://t.me/irina_master_sites_bot" target="_blank" rel="noopener">Вызвать замерщика</a>
+    <a class="btn" href="#zayavka">Вызвать замерщика</a>
   </div>
 </div></section>
 
@@ -233,13 +239,26 @@ body{margin:0}html{scroll-behavior:smooth}
 </div></section>
 
 <section class="sec" id="voprosy"><div class="wrap qa">
-  <div><h2>Что спрашивают до замера</h2><p class="soft" style="margin-top:12px">Не нашли свой вопрос? Задайте его замерщику.</p><a class="btn" href="https://t.me/irina_master_sites_bot" target="_blank" rel="noopener">Вызвать замерщика</a></div>
+  <div><h2>Что спрашивают до замера</h2><p class="soft" style="margin-top:12px">Не нашли свой вопрос? Задайте его замерщику.</p><a class="btn" href="#zayavka">Вызвать замерщика</a></div>
   <div>
     <details name="q" open><summary>Стена кривая. Это помеха?</summary><p>Нет, ровные стены бывают редко. Замеряем в нескольких местах по высоте и делаем боковую планку точно по изгибу.</p></details>
     <details name="q"><summary>Что входит в цену метра?</summary><p>Нижние и верхние шкафы, фасады, столешница, петли и направляющие с доводчиками, доставка и сборка. Технику и мойку считаем отдельно: их можно купить самим или заказать у нас.</p></details>
     <details name="q"><summary>Цена изменится после замера?</summary><p>До договора может. На замере сумма приблизительная: иногда нужна лишняя перегородка или другой шкаф. Когда кухня собрана на экране, считаем точно и записываем цену в договор. Дальше она не растёт.</p></details>
     <details name="q"><summary>Технику ещё не купили. Что делать?</summary><p>Можем купить, привезти и установить её вместе с кухней. Хотите выбрать сами? Пришлите модели до договора, по ним сделаем чертёж. Если техника уже дома, измерим её вместе со стенами.</p></details>
   </div>
+</div></section>
+
+<section class="sec" id="zayavka"><div class="wrap">
+  <h2>Вызовите замерщика</h2>
+  <p class="soft lead">Всё, что вы выбрали на сайте, уже в заявке. Замерщик приедет подготовленным.</p>
+  <div class="zay">
+    <div class="spec">
+      <dl id="spec"></dl>
+      <p class="soft">Хотите поменять? Вернитесь к <a href="#raschet">рулетке</a>, <a href="#fasady">цвету</a> или <a href="#tehnika">технике</a>.</p>
+    </div>
+    <div class="slot" id="slot"><a class="btn" id="zlink" href="https://irinamaster.com/kuhnya#zayavka">Отправить заявку</a></div>
+  </div>
+  <p class="soft who">Заявки принимает студия «Мастер»: «Твоя кухня» – сайт из её портфолио.</p>
 </div></section>
 </main>
 
@@ -290,8 +309,142 @@ $('teh').addEventListener('change',teh);teh();
 var T=['Фисташковый. Эмаль, матовая. Спокойный цвет, с которым кухня кажется солнечной даже зимой.','Белый. Эмаль, матовая. Маленькая кухня с ним выглядит просторнее.','Дуб. Настоящий шпон под маслом, рисунок у каждой дверцы свой.','Синий. Эмаль или плёнка. Хорош с белой плиткой и латунью.'];
 var B=[].slice.call(document.querySelectorAll('#sw button')),P=[].slice.call(document.querySelectorAll('.pics img'));$('swT').textContent=T[0];
 B.forEach(function(b,i){b.addEventListener('click',function(){B.forEach(function(x,j){x.setAttribute('aria-pressed',i===j);P[j].classList.toggle('on',i===j)});$('swT').textContent=T[i]})});
-['contextmenu','dragstart','copy','cut'].forEach(function(e){document.addEventListener(e,function(v){v.preventDefault()})});
-document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&'cxsua'.indexOf(e.key.toLowerCase())>-1)e.preventDefault()});
+var N=['плёнка','эмаль','шпон дуба'],CV=['фисташковый цвет','белый цвет','цвет дуба','синий цвет'],cvet=-1;
+function zakaz(){
+  var L=+len.value,m=+document.querySelector('#mat input:checked').value,on=K.filter(function(k){return k.checked}).map(function(k){return k.value});
+  var r=[['Стена',(L/100).toFixed(1).replace('.',',')+' м'],['Фасады',N[m]],['Цена',$('sum').textContent],['Техника',on.length?'привезти и установить '+on.join(', '):'покупаю отдельно']];
+  if(cvet>=0)r.splice(2,0,['Нравится',CV[cvet]]);
+  $('spec').innerHTML=r.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('');
+  var z=$('zlink');if(z)z.href='https://irinamaster.com/kuhnya?l='+L+'&m='+m+(cvet>=0?'&c='+cvet:'')+'&t='+K.map(function(k){return k.checked?1:0}).join('')+'#zayavka';
+  window.kuhnyaZakaz=r.map(function(x){return x[0]+': '+x[1]}).join('. ')+'.';
+  document.dispatchEvent(new Event('kuhnya'));
+}
+var q=new URLSearchParams(location.search),ql=+q.get('l'),qm=q.get('m'),qc=q.get('c'),qt=q.get('t')||'';
+if(ql>=180&&ql<=600)len.value=ql;
+if(/^[012]$/.test(qm))document.querySelectorAll('#mat input')[+qm].checked=true;
+K.forEach(function(k,i){if(qt[i]==='1')k.checked=true});
+B.forEach(function(b,i){b.addEventListener('click',function(){cvet=i;zakaz()})});
+if(/^[0-3]$/.test(qc))B[+qc].click();
+draw();teh();zakaz();
+len.addEventListener('input',zakaz);$('mat').addEventListener('change',zakaz);$('teh').addEventListener('change',zakaz);
+function pole(v){return v.target.closest&&v.target.closest('input,textarea')}
+['contextmenu','dragstart','copy','cut'].forEach(function(e){document.addEventListener(e,function(v){if(!pole(v))v.preventDefault()})});
+document.addEventListener('keydown',function(e){if(!pole(e)&&(e.ctrlKey||e.metaKey)&&'cxsua'.indexOf(e.key.toLowerCase())>-1)e.preventDefault()});
+})();
+</script>
+<!-- forma-tilda: оживает только в Тильде, где есть блок формы -->
+<style>
+.r[data-record-type="678"]:not(.zf){display:none}
+#pm .zf{background:#fff!important;border-radius:14px;padding:20px 26px 22px!important;margin:0!important;box-sizing:border-box;width:100%;min-width:0}
+#pm .zf .t-container,#pm .zf .t-section__container,#pm .zf .t-col,#pm .zf .t-section__topwrapper,#pm .zf .t-form{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;float:none!important;background:none;box-shadow:none;box-sizing:border-box}
+#pm .zf .t-section__title{display:none!important;font:600 1.35rem/1.2 Geologica,sans-serif!important;color:#1F5640!important;text-align:left!important;margin:0 0 10px!important;padding:0!important}
+#pm .zf .t-section__descr{display:none!important}
+#pm .zf .t-input-group{margin:0 0 10px!important;padding:0!important}
+#pm .zf .t-input-title{font:600 1rem/1.3 Geologica,sans-serif!important;color:#1F5640!important;padding:0 0 5px!important;margin:0!important;text-align:left!important}
+#pm .zf .t-input{font:400 1rem/1.3 Geologica,sans-serif!important;color:#1F5640!important;background:#fff!important;border:2px solid #CFDDBF!important;border-radius:10px!important;height:44px!important;padding:0 16px!important;-webkit-user-select:text;user-select:text}
+#pm .zf textarea.t-input{height:112px!important;min-height:0!important;padding:8px 16px!important}
+#pm .zf .t-input:focus{border-color:#1F5640!important;outline:2px solid #1F5640;outline-offset:1px}
+#pm .zf .t-input::placeholder{color:#4A7060!important;opacity:1}
+#pm .zf .t-checkbox__control,#pm .zf .t-checkbox__control *{font:400 .9rem/1.4 Geologica,sans-serif!important;color:#1F5640!important;opacity:1!important}
+#pm .zf .t-checkbox__control a{text-decoration:underline!important;text-underline-offset:.2em}
+#pm .zf .t-checkbox__indicator{border-color:#1F5640!important;border-radius:5px!important}
+#pm .zf .t-form__submit{margin:0!important;padding:0!important;text-align:left}
+#pm .zf .t-submit{font:600 1rem/1.2 Geologica,sans-serif!important;background:#F6C21C!important;color:#1F5640!important;border-radius:10px!important;height:auto!important;min-height:50px;padding:12px 26px!important;width:auto!important}
+#pm .zf .t-submit *{color:#1F5640!important;font:inherit!important}
+#pm .zf .t-form__successbox{background:#F1F6E9!important;color:#1F5640!important;border-radius:14px;padding:18px!important;margin:0 0 10px!important;font:600 1.05rem/1.4 Geologica,sans-serif!important}
+#pm .zf .mz-err{display:block;margin-top:4px;font:600 14px/1.35 Geologica,sans-serif;color:#A32B12;text-align:left}
+#pm .zf .mz-bad .t-input{border-color:#A32B12!important}
+#pm .zf .mz-bad .t-checkbox__indicator{border-color:#A32B12!important}
+@media(max-width:900px){#pm .zf{padding:18px 18px 20px!important}#pm .zf .t-submit{width:100%!important}}
+</style>
+<script>
+(function(){
+function put(){
+var r=document.querySelector('.r[data-record-type="678"]'),b=document.getElementById('slot');if(!r||!b||r.classList.contains('zf'))return;
+b.innerHTML='';b.appendChild(r);r.classList.add('zf');
+function pole(n,t,p){var i=r.querySelector('[name="'+n+'"]');if(!i)return;i.placeholder=p;var g=i.closest('.t-input-group'),e=g&&g.querySelector('.t-input-title');if(e)e.textContent=t;return i}
+pole('Contact','Телефон, почта или ник в Telegram','Как вам удобнее');
+var k=pole('Business','Ваша кухня','Длина стены, фасады, техника'),last='';
+function fill(){if(k&&(k.value===last||!k.value)){k.value=last=window.kuhnyaZakaz||''}}
+document.addEventListener('kuhnya',fill);fill();
+var s=r.querySelector('.t-submit');if(s&&!s.children.length)s.textContent='Отправить заявку';
+if(location.hash==='#zayavka')setTimeout(function(){document.getElementById('zayavka').scrollIntoView()},60)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put();
+})();
+(function(){
+var tried=false;
+var vowel=/[аеёиоуыэюяъіїєaeiouyäöü]/i;
+var rules={
+Name:function(v){
+if(!v) return 'Напишите, как вас зовут';
+if(!/^[A-Za-zÀ-ÿА-Яа-яЁёІіЇїЄєҐґ][A-Za-zÀ-ÿА-Яа-яЁёІіЇїЄєҐґ '’.\-]{1,49}$/.test(v)||!vowel.test(v)||/(.)\1\1/i.test(v)) return 'Имя пишется буквами, например: Анна';
+return '';
+},
+Contact:function(v){
+if(!v) return 'Оставьте телефон, почту или ник';
+if(/^@[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v)||/^(https?:\/\/)?t\.me\/[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v)) return '';
+if(/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v)) return '';
+if(/^\+?[\d\s()\-.]+$/.test(v)){
+var d=v.replace(/\D/g,'');
+if(d.length<10) return 'В телефоне не хватает цифр, например: +7 900 000-00-00';
+if(d.length>15||/(\d)\1{7,}$/.test(d)) return 'Проверьте номер телефона';
+return '';
+}
+return 'Нужен телефон (+7 900 000-00-00), почта или ник с @ (@anna_nails)';
+},
+Business:function(v){
+if(!v) return '';
+var letters=v.replace(/[^A-Za-zÀ-ÿА-Яа-яЁёІіЇїЄєҐґ]/g,'');
+if(letters.length<3||!vowel.test(letters)||/([^\d\s.])\1\1\1/i.test(v)) return 'Напишите пару слов о кухне или оставьте поле пустым';
+return '';
+},
+Consent:function(v){ return v?'':'Поставьте галочку согласия'; }
+};
+function fields(form){
+return Object.keys(rules).map(function(n){return form.querySelector('[name="'+n+'"]')}).filter(Boolean);
+}
+function check(el){ return rules[el.name](el.type==='checkbox'?el.checked:el.value.trim()); }
+function paint(el,text){
+var g=el.closest('.t-input-group'); if(!g) return;
+g.classList.remove('js-error-control-box');
+[].forEach.call(g.querySelectorAll('.t-input-error'),function(e){e.textContent='';e.style.display='none'});
+var m=g.querySelector('.mz-err');
+if(!m){ if(!text) {g.classList.remove('mz-bad');return} m=document.createElement('span'); m.className='mz-err'; m.setAttribute('role','alert'); g.appendChild(m); }
+if(m.textContent!==text) m.textContent=text;
+m.style.display=text?'block':'none';
+g.classList.toggle('mz-bad',!!text);
+el.setAttribute('aria-invalid',text?'true':'false');
+}
+function tidy(form){
+if(form.querySelector('.mz-bad')) return;
+[].forEach.call(form.querySelectorAll('.js-errorbox-all'),function(e){e.style.display='none'});
+}
+function allGood(form){
+tried=true; var first=null;
+fields(form).forEach(function(el){var t=check(el);paint(el,t);if(t&&!first)first=el});
+tidy(form);
+if(first) first.focus({preventScroll:false});
+return !first;
+}
+function formOf(t){ var r=t&&t.closest&&t.closest('.zf'); return r?r.querySelector('form'):null; }
+function stopIfBad(e,form){ if(!allGood(form)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()} }
+window.addEventListener('click',function(e){var f=formOf(e.target);if(f&&e.target.closest('.t-submit'))stopIfBad(e,f)},true);
+window.addEventListener('submit',function(e){var f=formOf(e.target);if(f)stopIfBad(e,f)},true);
+['keydown','keypress','keyup'].forEach(function(type){
+window.addEventListener(type,function(e){var f=formOf(e.target);if(f&&e.key==='Enter'&&e.target.tagName==='INPUT')stopIfBad(e,f)},true);
+});
+function live(e){
+var f=formOf(e.target); if(!f||!rules[e.target.name]) return;
+var el=e.target, t=check(el), g=el.closest('.t-input-group'), shown=g&&(g.classList.contains('mz-bad')||g.classList.contains('js-error-control-box'));
+if(!t||(shown&&tried)) paint(el,t);
+tidy(f);
+}
+window.addEventListener('input',live,true);
+window.addEventListener('change',live,true);
+window.addEventListener('focusout',function(e){
+var f=formOf(e.target); if(!f||!rules[e.target.name]||e.target.type==='checkbox'||!e.target.value.trim()) return;
+setTimeout(function(){paint(e.target,check(e.target));tidy(f)},120);
+},true);
 })();
 </script>
 </body>
