@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Твоя кухня – кухни на заказ по размеру стены</title>
+<meta name="description" content="Кухни на заказ точно по размеру стены. Потяните рулетку, выберите фасад и сразу увидите цену.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F1F6E9">
+<meta property="og:title" content="Твоя кухня – кухни на заказ по размеру стены">
+<meta property="og:description" content="Потяните рулетку, выберите фасад и сразу увидите цену кухни.">
+<meta property="og:image" content="https://irinkalitvinova-dot.github.io/tvoya-kuhnya/assets/hero.webp">
+<link rel="icon" href="brand/logo.svg">
+<style>
+@font-face{font-family:Geologica;font-weight:300 700;font-display:swap;src:url(assets/fonts/geologica-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;font-weight:300 700;font-display:swap;src:url(assets/fonts/geologica-latin.woff2) format("woff2")}
+#pm{--bg:#F1F6E9;--card:#fff;--ink:#1F5640;--soft:#4A7060;--tape:#F6C21C;--pist:#B9CFA0;--line:#CFDDBF;--g:clamp(20px,5vw,72px);
+  background:var(--bg);color:var(--ink);font:400 17px/1.55 Geologica,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;overflow-x:clip}
+body{margin:0}html{scroll-behavior:smooth}
+#pm *,#pm *::before,#pm *::after{box-sizing:border-box}
+#pm h1,#pm h2,#pm h3,#pm p,#pm ol,#pm ul,#pm figure,#pm fieldset{margin:0;padding:0;border:0}
+#pm ol,#pm ul{list-style:none}
+#pm img{display:block;width:100%;filter:brightness(1.07) saturate(1.05);-webkit-user-drag:none}
+#pm a{color:inherit}
+#pm h1,#pm h2,#pm h3{font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+#pm h1{font-size:clamp(36px,4.1vw,58px);line-height:1.08}
+#pm h2{font-size:clamp(28px,2.8vw,40px);line-height:1.14}
+#pm h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+#pm .wrap{max-width:1360px;margin:0 auto;padding-inline:var(--g)}
+#pm .sec{padding-block:clamp(44px,7vh,76px);scroll-margin-top:64px}
+#pm .soft{color:var(--soft)}
+#pm .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:10px;background:var(--tape);color:var(--ink);font-weight:600;text-decoration:none;transition:background-color .15s,transform .15s}
+#pm .btn:hover{background:#FFD23F}#pm .btn:active{transform:translateY(1px)}
+#pm :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+#pm .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+#pm .top .wrap{display:flex;align-items:center;gap:32px;height:64px}
+#pm .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+#pm .logo svg{width:34px;height:34px;flex:none}
+#pm nav{display:flex;gap:26px;margin-left:auto}
+#pm nav a{text-decoration:none;font-size:16px;padding:10px 0}#pm nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--tape)}
+#pm .top .btn{min-height:44px;padding:8px 20px;font-size:16px}
+
+#pm .sm{display:none}
+#pm .hero{position:relative;height:calc(100svh - 64px);min-height:500px;max-height:860px;overflow:hidden}
+#pm .hero img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:70% 60%}
+#pm .hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px}
+#pm .hero h1{max-width:10.5em}#pm .hero p{max-width:27em;font-size:19px}
+
+#pm .calc{display:grid;grid-template-columns:minmax(0,calc((100svh - 350px)*2.75)) minmax(330px,1fr);gap:22px 48px;align-items:start}
+#pm .calc header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;justify-content:space-between}
+#pm .calc header p{max-width:44em}
+#pm .wall{background:var(--card);border-radius:14px;padding:18px 22px 20px}
+#pm .wall svg{display:block;width:100%;height:auto}
+#pm .rl{position:relative;height:58px;margin-top:6px}
+#pm .rl .strip{position:absolute;left:0;top:10px;height:38px;border-radius:3px 0 0 3px;background:
+  repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px calc(var(--m)/2)) 0 0/100% 15px no-repeat,
+  repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc(var(--m)/10)) 0 0/100% 9px no-repeat,var(--tape)}
+#pm .rl .num{position:absolute;top:26px;font-size:14px;font-weight:600;line-height:20px;padding-left:5px}
+#pm .rl .box{position:absolute;top:0;width:58px;height:58px;border-radius:15px;background:var(--ink);display:grid;place-items:center;color:var(--ink)}
+#pm .rl .box::after{content:"";width:32px;height:32px;border-radius:50%;background:var(--tape)}
+#pm .rl .box svg{position:absolute;width:22px;height:22px;max-height:none}
+#pm .rl input{position:absolute;top:0;left:-37px;width:calc(100% + 16px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#pm .rl input:focus-visible~.box{outline:3px solid var(--ink);outline-offset:3px}
+#pm .side{display:flex;flex-direction:column;gap:18px}
+#pm .len{font-size:22px;font-weight:600}
+#pm .sum{font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+#pm legend{padding:0;margin-bottom:8px;font-weight:600}
+#pm .opt{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+#pm .opt input{appearance:none;width:30px;height:30px;margin:0;border-radius:8px;background:var(--c);border:1px solid rgb(31 86 64/.25);cursor:pointer}
+#pm .opt input:checked{outline:3px solid var(--ink);outline-offset:2px}
+#pm .opt b{margin-left:auto;font-weight:400;color:var(--soft);font-size:15px}
+
+#pm .fas{position:relative;height:min(100svh - 64px,820px);min-height:500px;overflow:hidden;scroll-margin-top:64px;background:#dfe8d2}
+#pm .fas img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transition:opacity .45s}
+#pm .fas img.on{opacity:1}
+#pm .plate{position:absolute;left:var(--g);bottom:clamp(20px,5vh,44px);width:min(430px,calc(100% - 2*var(--g)));background:var(--card);border-radius:14px;padding:22px 24px;display:grid;gap:12px}
+#pm .sw{display:flex;gap:12px}
+#pm .sw button{width:50px;height:50px;border-radius:12px;border:1px solid rgb(31 86 64/.25);background:var(--c);cursor:pointer;padding:0}
+#pm .sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+#pm .plate p{min-height:4.7em}
+
+#pm .works{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 24px;margin-top:22px}
+#pm .works img{aspect-ratio:4/3;object-fit:cover;border-radius:12px;max-height:39vh}
+#pm .works h3{margin-top:14px}#pm .works p.pr{color:var(--ink);font-weight:600}#pm .works p{margin-top:4px;color:var(--soft);font-size:16px}
+
+#pm .lead{margin-top:10px;text-wrap:balance}
+#pm .teh{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+#pm .teh svg{display:block;width:100%;height:auto;max-height:calc(100svh - 370px);background:var(--card);border-radius:14px;padding:16px}
+#pm .teh ol{display:grid;gap:14px}#pm .teh li{display:flex;gap:16px}
+#pm .teh li>b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tape);display:grid;place-items:center}
+#pm .teh li>div{flex:1}#pm .teh .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}
+#pm .teh label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+#pm .teh input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:7px;background:var(--card);cursor:pointer;display:grid;place-items:center}
+#pm .teh input:checked{background:var(--tape)}
+#pm .teh input:checked::after{content:"";width:7px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+#pm .tehT{margin-top:14px;min-height:4.7em}
+#pm .teh li p{color:var(--soft);font-size:16px;margin-top:2px}
+#pm .plan{margin-top:34px;display:grid;grid-template-columns:250px 250px minmax(0,1fr);gap:28px}
+#pm .first b{display:flex;align-items:center;height:42px;margin-bottom:20px;padding:0 16px;border-radius:10px;background:var(--pist);font-size:16px}
+#pm .first p{color:var(--soft);font-size:16px;margin-top:4px}
+#pm .days{position:relative;display:grid;grid-template-columns:22fr 8fr;padding-top:62px}
+#pm .days::before{content:"";position:absolute;inset:0 0 auto;height:42px;border-radius:3px;background:
+  repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 10%) 0 0/100% 17px no-repeat,
+  repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc(100%/30)) 0 0/100% 10px no-repeat,var(--tape)}
+#pm .days li{position:relative;padding-right:20px}
+#pm .days li>b{position:absolute;top:-42px;left:6px;font-size:15px;line-height:20px;white-space:nowrap}
+#pm .days p{color:var(--soft);font-size:16px;margin-top:4px}
+
+#pm .qa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px}
+#pm .qa .btn{margin-top:22px}
+#pm details{border-bottom:1px solid var(--line)}#pm details:first-child{border-top:1px solid var(--line)}
+#pm summary{cursor:pointer;padding:16px 40px 16px 0;font-weight:600;font-size:18px;list-style:none;position:relative}
+#pm summary::-webkit-details-marker{display:none}
+#pm summary::after{content:"";position:absolute;right:8px;top:24px;width:10px;height:10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+#pm details[open] summary::after{transform:rotate(-135deg);top:28px}
+#pm details p{padding:0 40px 18px 0;color:var(--soft);max-width:60ch}
+
+#pm footer{border-top:1px solid var(--line);padding-block:26px;font-size:15px}
+#pm footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
+#pm footer a:not(.logo){text-underline-offset:4px;padding:8px 0}
+@media(max-width:1000px){#pm .teh{grid-template-columns:minmax(0,1fr)}#pm .teh>div{display:contents}#pm .tehT{order:3;margin:0;min-height:6.3em}#pm .teh svg{max-height:none}#pm .plan{grid-template-columns:1fr 1fr}#pm .days{grid-column:1/-1}#pm nav{display:none}#pm .top .btn{margin-left:auto}
+  #pm .calc{grid-template-columns:1fr}#pm .works{grid-template-columns:1fr 1fr}#pm .qa{grid-template-columns:1fr}}
+@media(max-width:700px){
+  #pm .lg{display:none}#pm .sm{display:inline}#pm .logo{font-size:17px;gap:8px}#pm .top .wrap{gap:10px}#pm .top .btn{padding:8px 14px;font-size:15px}
+  #pm .hero{height:auto;max-height:none;min-height:0}#pm .hero img{position:static;height:44svh;object-position:88% 60%}#pm .hero .wrap{height:auto;padding-block:26px 34px;gap:16px}#pm .hero p{font-size:17px}
+  #pm .hero .btn{width:100%}
+  #pm .wall{padding:14px 14px 16px;margin-inline:-6px}
+  #pm .side .btn{width:100%}
+  #pm .fas{height:auto;min-height:0;background:none}#pm .fas .pics{position:relative;height:46svh}#pm .plate{position:static;width:auto;border-radius:0;padding:22px var(--g)}
+  #pm .works{grid-template-columns:1fr}#pm .works img{max-height:none}
+  #pm .plan{grid-template-columns:minmax(0,1fr);gap:28px}#pm .first{justify-self:start}#pm .first b{display:inline-flex;margin-bottom:12px}
+  #pm .days{grid-template-columns:1fr;padding:0 0 0 62px;gap:26px}
+  #pm .days::before{inset:0 auto 0 0;width:40px;height:auto;background:
+   repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 60px) 0 0/16px 100% no-repeat,
+   repeating-linear-gradient(180deg,var(--ink) 0 1px,transparent 1px 12px) 0 0/9px 100% no-repeat,var(--tape)}
+  #pm .days li{padding:0}#pm .days li>b{position:static}
+  #pm footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#pm *{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="pm">
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="6" width="25" height="28" rx="8" fill="#1F5640"/><circle cx="14.5" cy="20" r="6.5" fill="#F6C21C"/><path d="M27 27h11v7H27z" fill="#F6C21C"/><path d="M30.5 27v3.5M34 27v2.5" stroke="#1F5640" stroke-width="1.6"/></svg>Твоя кухня</a>
+  <nav aria-label="Разделы"><a href="#raschet">Расчёт</a><a href="#fasady">Фасады</a><a href="#kuhni">Кухни</a><a href="#tehnika">Техника</a><a href="#sroki">Сроки</a></nav>
+  <a class="btn" href="https://t.me/irina_master_sites_bot" target="_blank" rel="noopener"><span class="lg">Вызвать замерщика</span><span class="sm">На замер</span></a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <img src="assets/hero.webp" alt="Солнечная кухня с фисташковыми фасадами, на столешнице жёлтая рулетка" fetchpriority="high">
+  <div class="wrap">
+    <h1>Кухня точно по&nbsp;вашей стене</h1>
+    <p>Измерим, нарисуем и соберём так, чтобы не осталось ни щели, ни лишнего сантиметра.</p>
+    <a class="btn" href="#raschet">Узнать цену своей кухни</a>
+  </div>
+</section>
+
+<section class="sec" id="raschet"><div class="wrap calc">
+  <header><h2>Потяните рулетку</h2><p class="soft">Поставьте длину своей стены. Кухня подстроится, а цена посчитается сразу.</p></header>
+  <div class="wall">
+    <svg id="plan" viewBox="0 0 1200 430" role="img" aria-label="Чертёж кухни по длине стены"></svg>
+    <div class="rl" id="rl">
+      <div class="strip" id="strip"></div><div id="nums" aria-hidden="true"></div>
+      <input type="range" id="len" min="0" max="600" step="10" value="360" aria-label="Длина стены">
+      <div class="box" id="box" style="pointer-events:none" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="side">
+    <div aria-live="polite"><p class="len" id="lenT"></p><p class="sum" id="sum"></p><p class="soft" id="rest" style="min-height:3.1em;margin-top:8px"></p></div>
+    <fieldset id="mat"><legend>Фасады</legend>
+      <label class="opt"><input type="radio" name="m" value="0" style="--c:#8FB8D6">Плёнка<b>42 000 ₽ за метр</b></label>
+      <label class="opt"><input type="radio" name="m" value="1" checked style="--c:#B9CFA0">Эмаль<b>58 000 ₽ за метр</b></label>
+      <label class="opt"><input type="radio" name="m" value="2" style="--c:#DDB67C">Шпон дуба<b>74 000 ₽ за метр</b></label>
+    </fieldset>
+    <a class="btn" href="https://t.me/irina_master_sites_bot" target="_blank" rel="noopener">Вызвать замерщика</a>
+  </div>
+</div></section>
+
+<section class="fas" id="fasady">
+  <div class="pics">
+    <img class="on" src="assets/fasad-pistachio.webp" alt="Кухня с фисташковыми фасадами">
+    <img src="assets/fasad-white.webp" alt="Та же кухня с белыми фасадами" loading="lazy">
+    <img src="assets/fasad-oak.webp" alt="Та же кухня с фасадами из дуба" loading="lazy">
+    <img src="assets/fasad-blue.webp" alt="Та же кухня с синими фасадами" loading="lazy">
+  </div>
+  <div class="plate"><h2>Примерьте цвет</h2>
+    <div class="sw" id="sw">
+      <button type="button" aria-pressed="true" aria-label="Фисташковый" style="--c:#B9CFA0"></button><button type="button" aria-pressed="false" aria-label="Белый" style="--c:#FBF8F0"></button><button type="button" aria-pressed="false" aria-label="Дуб" style="--c:#DDB67C"></button><button type="button" aria-pressed="false" aria-label="Синий" style="--c:#4F8CBA"></button>
+    </div><p id="swT" aria-live="polite"></p></div>
+</section>
+
+<section class="sec" id="kuhni"><div class="wrap">
+  <h2>Кухни и цены</h2>
+  <p class="soft lead">Шесть вариантов под разное пространство. Цена посчитана по длине и фасадам, без техники.</p>
+  <ul class="works">
+    <li><img src="assets/ugol.webp" alt="Угловая кухня с дубовыми фасадами у окна" loading="lazy"><h3>Угловая у окна</h3><p class="pr">4,2 м, шпон дуба, от 311&nbsp;000&nbsp;₽</p><p>Мойка у окна: руки в воде, а перед глазами деревья.</p></li>
+    <li><img src="assets/malenkaya.webp" alt="Маленькая голубая кухня в нише" loading="lazy"><h3>Маленькая в нише</h3><p class="pr">2 м, плёнка, от 84&nbsp;000&nbsp;₽</p><p>Шкафы до потолка, а в узком просвете бутылочница.</p></li>
+    <li><img src="assets/ostrov.webp" alt="Кухня с жёлтым островом" loading="lazy"><h3>С островом</h3><p class="pr">4,8 м, эмаль, от 278&nbsp;000&nbsp;₽</p><p>С одной стороны готовят, с другой пьют кофе и болтают с поваром.</p></li>
+    <li><img src="assets/pryamaya.webp" alt="Прямая кухня с персиковыми фасадами" loading="lazy"><h3>Вдоль одной стены</h3><p class="pr">3 м, эмаль, от 174&nbsp;000&nbsp;₽</p><p>Всё под рукой, а середина кухни свободна для стола.</p></li>
+    <li><img src="assets/bukvoj-p.webp" alt="Кухня буквой П с мятными фасадами" loading="lazy"><h3>Буквой П</h3><p class="pr">5,4 м, плёнка, от 227&nbsp;000&nbsp;₽</p><p>Повернулись, и плита, мойка и стол для готовки рядом.</p></li>
+    <li><img src="assets/gostinaya.webp" alt="Кухня-гостиная с дубовыми фасадами" loading="lazy"><h3>Кухня-гостиная</h3><p class="pr">3,6 м, шпон дуба, от 266&nbsp;000&nbsp;₽</p><p>Холодильник спрятан за фасадом, и кухня похожа на мебель в гостиной.</p></li>
+  </ul>
+</div></section>
+
+<section class="sec" id="tehnika"><div class="wrap">
+  <h2>Сначала техника, потом шкафы</h2>
+  <p class="soft lead">Она встаёт между шкафами, поэтому размеры нужны до чертежа. Купите её сами или закажите вместе с кухней.</p>
+  <div class="teh">
+    <div><svg viewBox="0 0 760 430" role="img" aria-label="Чертёж кухни: холодильник, посудомойка, плита и вытяжка выделены жёлтым"><rect x="0" y="0" width="760" height="416" fill="#F1F6E9" /><rect x="0" y="416" width="760" height="14" fill="#DDB67C" /><rect x="120" y="180" width="640" height="64" fill="#fff" /><path d="M152 180v64" stroke="#DCE6D0"/><path d="M184 180v64" stroke="#DCE6D0"/><path d="M216 180v64" stroke="#DCE6D0"/><path d="M248 180v64" stroke="#DCE6D0"/><path d="M280 180v64" stroke="#DCE6D0"/><path d="M312 180v64" stroke="#DCE6D0"/><path d="M344 180v64" stroke="#DCE6D0"/><path d="M376 180v64" stroke="#DCE6D0"/><path d="M408 180v64" stroke="#DCE6D0"/><path d="M440 180v64" stroke="#DCE6D0"/><path d="M472 180v64" stroke="#DCE6D0"/><path d="M504 180v64" stroke="#DCE6D0"/><path d="M536 180v64" stroke="#DCE6D0"/><path d="M568 180v64" stroke="#DCE6D0"/><path d="M600 180v64" stroke="#DCE6D0"/><path d="M632 180v64" stroke="#DCE6D0"/><path d="M664 180v64" stroke="#DCE6D0"/><path d="M696 180v64" stroke="#DCE6D0"/><path d="M728 180v64" stroke="#DCE6D0"/><path d="M120 212h640" stroke="#DCE6D0"/><rect x="122" y="20" width="116" height="158" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="242" y="20" width="116" height="158" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="362" y="20" width="116" height="158" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="602" y="20" width="76" height="158" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="682" y="20" width="76" height="158" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="122" y="262" width="56" height="142" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="182" y="262" width="56" height="142" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="362" y="262" width="116" height="44" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="362" y="310" width="116" height="45" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="362" y="359" width="116" height="45" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="602" y="262" width="76" height="142" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="682" y="262" width="76" height="142" fill="#B9CFA0" rx="3" stroke="#86A468" stroke-width="1.5"/><rect x="120" y="244" width="640" height="16" fill="#fff" stroke="#CFDDBF"/><rect x="120" y="406" width="640" height="10" fill="#DCE6D0" /><path d="M172 244v-34q0-16 16-16t16 16v6" fill="none" stroke="#C99A2E" stroke-width="6" stroke-linecap="round"/><rect x="2" y="20" width="116" height="136" fill="#F6C21C" rx="4" stroke="#C99A2E" stroke-width="1.5"/><rect x="2" y="160" width="116" height="254" fill="#F6C21C" rx="4" stroke="#C99A2E" stroke-width="1.5"/><path d="M104 100v36" fill="none" stroke="#1F5640" stroke-width="4" stroke-linecap="round"/><path d="M104 180v60" fill="none" stroke="#1F5640" stroke-width="4" stroke-linecap="round"/><rect x="242" y="262" width="116" height="142" fill="#F6C21C" rx="4" stroke="#C99A2E" stroke-width="1.5"/><path d="M270 280h60" fill="none" stroke="#1F5640" stroke-width="4" stroke-linecap="round"/><rect x="482" y="262" width="116" height="142" fill="#F6C21C" rx="4" stroke="#C99A2E" stroke-width="1.5"/><path d="M510 280h60" fill="none" stroke="#1F5640" stroke-width="4" stroke-linecap="round"/><rect x="502" y="300" width="76" height="84" fill="#F6E3A0" rx="4"/><rect x="500" y="238" width="80" height="6" fill="#1F5640" rx="3"/><path d="M516 20h48v66l34 46v18h-116v-18l34-46z" fill="#F6C21C" stroke="#C99A2E" stroke-width="1.5"/><circle cx="56" cy="290" r="25" fill="#fff" stroke="#1F5640" stroke-width="3"/><text x="56" y="300" text-anchor="middle" font-size="29" font-weight="600" fill="#1F5640">1</text><circle cx="300" cy="336" r="25" fill="#fff" stroke="#1F5640" stroke-width="3"/><text x="300" y="346" text-anchor="middle" font-size="29" font-weight="600" fill="#1F5640">2</text><circle cx="540" cy="342" r="25" fill="#fff" stroke="#1F5640" stroke-width="3"/><text x="540" y="352" text-anchor="middle" font-size="29" font-weight="600" fill="#1F5640">3</text><circle cx="540" cy="104" r="25" fill="#fff" stroke="#1F5640" stroke-width="3"/><text x="540" y="114" text-anchor="middle" font-size="29" font-weight="600" fill="#1F5640">4</text></svg>
+    <p class="tehT" id="tehT" aria-live="polite"></p></div>
+    <ol id="teh">
+      <li><b>1</b><div><div class="row"><h3>Холодильник</h3><label><input type="checkbox" value="холодильник" aria-label="Холодильник: привезти и установить">Привезти и установить</label></div><p>За фасадом или в нише, дверь откроется до конца.</p></div></li>
+      <li><b>2</b><div><div class="row"><h3>Посудомойка</h3><label><input type="checkbox" value="посудомойку" aria-label="Посудомойка: привезти и установить">Привезти и установить</label></div><p>Рядом с мойкой, где уже есть вода и слив.</p></div></li>
+      <li><b>3</b><div><div class="row"><h3>Плита и духовка</h3><label><input type="checkbox" value="плиту с духовкой" aria-label="Плита и духовка: привезти и установить">Привезти и установить</label></div><p>Подальше от холодильника, можно на уровне глаз.</p></div></li>
+      <li><b>4</b><div><div class="row"><h3>Вытяжка</h3><label><input type="checkbox" value="вытяжку" aria-label="Вытяжка: привезти и установить">Привезти и установить</label></div><p>Точно над плитой, а труба спрятана в шкафу.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="sec" id="sroki"><div class="wrap">
+  <h2>Цена в день замера, кухня через 30 дней</h2>
+  <div class="plan">
+    <div class="first"><b>В день замера</b><h3>Набросок и сумма</h3><p>Меряем стены, записываем вашу технику, тут же набрасываем проект и называем приблизительную сумму. Заказывать или нет, решаете вы.</p></div>
+    <div class="first"><b>Через 2 дня</b><h3>Кухня на экране</h3><p>Собираем её в 3D по вашим пожеланиям и показываем со всех сторон. Всё нравится? Закрепляем точную цену в договоре.</p></div>
+    <ol class="days">
+      <li><b>1–22 день после договора</b><h3>Мастерская</h3><p>Пилим корпуса, красим фасады, ставим петли и собираем всё начерно, чтобы дома ничего не подгонять.</p></li>
+      <li><b>23–30 день</b><h3>Сборка у вас</h3><p>Ставим шкафы, встраиваем технику, убираем за собой.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="sec" id="voprosy"><div class="wrap qa">
+  <div><h2>Что спрашивают до замера</h2><p class="soft" style="margin-top:12px">Не нашли свой вопрос? Задайте его замерщику.</p><a class="btn" href="https://t.me/irina_master_sites_bot" target="_blank" rel="noopener">Вызвать замерщика</a></div>
+  <div>
+    <details name="q" open><summary>Стена кривая. Это помеха?</summary><p>Нет, ровные стены бывают редко. Замеряем в нескольких местах по высоте и делаем боковую планку точно по изгибу.</p></details>
+    <details name="q"><summary>Что входит в цену метра?</summary><p>Нижние и верхние шкафы, фасады, столешница, петли и направляющие с доводчиками, доставка и сборка. Технику и мойку считаем отдельно: их можно купить самим или заказать у нас.</p></details>
+    <details name="q"><summary>Цена изменится после замера?</summary><p>До договора может. На замере сумма приблизительная: иногда нужна лишняя перегородка или другой шкаф. Когда кухня собрана на экране, считаем точно и записываем цену в договор. Дальше она не растёт.</p></details>
+    <details name="q"><summary>Технику ещё не купили. Что делать?</summary><p>Можем купить, привезти и установить её вместе с кухней. Хотите выбрать сами? Пришлите модели до договора, по ним сделаем чертёж. Если техника уже дома, измерим её вместе со стенами.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top">Твоя кухня</a>
+  <a href="https://irinamaster.com/">Сайт сделан студией «Мастер»</a>
+  <a href="https://irinamaster.com/">← Вернуться на главную</a>
+</div></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},len=$('len'),MAX=600;
+var M=[{p:42000,c:'#8FB8D6',d:'#5F8FB3'},{p:58000,c:'#B9CFA0',d:'#86A468'},{p:74000,c:'#DDB67C',d:'#B58747'}];
+function n(x){return String(x).replace(/\B(?=(\d{3})+$)/g,'\u00a0')}
+function draw(){
+  if(+len.value<180)len.value=180;
+  var L=+len.value,m=M[+document.querySelector('#mat input:checked').value],k=2,x=0,s='',H=430,rest=(L-60)%60,cnt=(L-60-rest)/60;
+  function r(x,y,w,h,f,e){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+(e||'')+'/>'}
+  function door(x,y,w,h){return r(x+2,y+2,w-4,h-4,m.c,'rx="3" stroke="'+m.d+'" stroke-width="1.5"')}
+  s+=r(0,0,1200,H-14,'#F1F6E9')+r(0,H-14,1200,14,'#DDB67C');
+  var W=L*k,free=W-120;
+  s+=r(0,180,free,64,'#fff');for(var t=0;t<free;t+=32)s+='<path d="M'+t+' 180v64" stroke="#DCE6D0"/>';s+='<path d="M0 212h'+free+'" stroke="#DCE6D0"/>';
+  var mods=[];for(var i=0;i<cnt;i++)mods.push(60);if(rest)mods.splice(Math.min(1,cnt),0,rest);
+  mods.forEach(function(w,i){var q=w*k;
+    s+=door(x,18,q,162);
+    if(w<60)s+=door(x,260,q,146)+'<path d="M'+(x+q/2)+' 275v18" stroke="#1F5640" stroke-width="3" stroke-linecap="round"/>'+r(x+2,262,q-4,142,'#F6C21C','rx="3" opacity=".45"');
+    else if(i%2)s+=door(x,260,q,48)+door(x,308,q,49)+door(x,357,q,49);
+    else s+=door(x,260,q/2,146)+door(x+q/2,260,q/2,146);
+    x+=q});
+  s+=r(0,244,free,16,'#fff','stroke="#CFDDBF"')+r(0,406,W,10,'#DCE6D0');
+  var sx=mods.length>2?(mods[0]+mods[1])*k+60:60;
+  s+='<path d="M'+sx+' 244v-34q0-16 16-16t16 16v6" fill="none" stroke="#C99A2E" stroke-width="6" stroke-linecap="round"/>';
+  s+=door(free,18,120,110)+door(free,258,120,74)+door(free,332,120,74)+r(free+6,132,108,122,'#4A7060','rx="6"')+r(free+18,160,84,78,'#F6E3A0','rx="4"')+'<path d="M'+(free+22)+' 147h76" stroke="#fff" stroke-width="4" stroke-linecap="round"/>';
+  s+='<path d="M'+W+' 0v416" stroke="#1F5640" stroke-width="2" stroke-dasharray="6 6"/>';
+  $('plan').innerHTML=s;
+  var pc=L/MAX*100;$('strip').style.width=pc+'%';$('strip').style.setProperty('--m',$('rl').clientWidth/6+'px');
+  $('box').style.left='calc('+pc+'% - 58px)';
+  var a='';for(i=1;i<=5;i++)if(i*$('rl').clientWidth/6+34<=pc/100*$('rl').clientWidth-58)a+='<span class="num" style="left:'+i*100/6+'%">'+i+' м</span>';$('nums').innerHTML=a;
+  $('lenT').textContent='Стена '+(L/100).toFixed(1).replace('.',',')+' м';len.setAttribute('aria-valuetext',(L/100).toFixed(1).replace('.',',')+' метра');
+  $('sum').textContent='от '+n(Math.round(L*m.p/100/1000)*1000)+' ₽';
+  $('rest').textContent=!rest?'Стена делится на шкафы ровно, без остатка.':rest<20?'Лишние '+rest+' см закроем планкой в цвет фасада.':rest<40?'Лишние '+rest+' см не пропадут: встанет выдвижная бутылочница.':'Лишние '+rest+' см не пропадут: сделаем узкий шкаф для противней.';
+}
+len.addEventListener('input',draw);$('mat').addEventListener('change',draw);window.addEventListener('resize',draw);draw();
+var K=[].slice.call(document.querySelectorAll('#teh input'));
+function teh(){var on=K.filter(function(k){return k.checked}).map(function(k){return k.value});
+  $('tehT').textContent=!on.length?'Пока всю технику покупаете вы. На замере запишем модели и размеры, чтобы каждая вещь встала между шкафами без щелей.':on.length===K.length?'Привезём и установим всю технику. Модели выберем вместе, стоимость добавим в смету.':'Привезём и установим '+on.join(', ').replace(/, ([^,]*)$/,' и $1')+', стоимость добавим в смету. Остальное покупаете вы, размеры запишем на замере.'}
+$('teh').addEventListener('change',teh);teh();
+var T=['Фисташковый. Эмаль, матовая. Спокойный цвет, с которым кухня кажется солнечной даже зимой.','Белый. Эмаль, матовая. Маленькая кухня с ним выглядит просторнее.','Дуб. Настоящий шпон под маслом, рисунок у каждой дверцы свой.','Синий. Эмаль или плёнка. Хорош с белой плиткой и латунью.'];
+var B=[].slice.call(document.querySelectorAll('#sw button')),P=[].slice.call(document.querySelectorAll('.pics img'));$('swT').textContent=T[0];
+B.forEach(function(b,i){b.addEventListener('click',function(){B.forEach(function(x,j){x.setAttribute('aria-pressed',i===j);P[j].classList.toggle('on',i===j)});$('swT').textContent=T[i]})});
+['contextmenu','dragstart','copy','cut'].forEach(function(e){document.addEventListener(e,function(v){v.preventDefault()})});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&'cxsua'.indexOf(e.key.toLowerCase())>-1)e.preventDefault()});
+})();
+</script>
+</body>
+</html>
