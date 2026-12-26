@@ -165,7 +165,7 @@ body{margin:0}html{scroll-behavior:smooth}
 </section>
 
 <section class="sec" id="raschet"><div class="wrap calc">
-  <header><h2>Потяните рулетку</h2><p class="soft">Поставьте длину своей стены. Кухня подстроится, а цена посчитается сразу.</p></header>
+  <header><h2>Потяните рулетку</h2><p class="soft">Поставьте длину стены примерно, на глаз. Цена посчитается сразу, а точно измерит наш замерщик.</p></header>
   <div class="wall">
     <svg id="plan" viewBox="0 0 1200 430" role="img" aria-label="Чертёж кухни по длине стены"></svg>
     <div class="rl" id="rl">
@@ -251,7 +251,7 @@ body{margin:0}html{scroll-behavior:smooth}
 <section class="sec" id="zayavka"><div class="wrap zay">
   <div class="spec">
     <h2>Вызовите замерщика</h2>
-    <p class="soft lead">Всё, что вы выбрали на сайте, уже в заявке.</p>
+    <p class="soft lead">Всё, что вы выбрали на сайте, уже в заявке. Не знаете размеров? Ничего страшного, замерщик всё измерит сам.</p>
     <dl id="spec"></dl>
     <p class="soft">Хотите поменять? Вернитесь к <a href="#raschet">рулетке</a>, <a href="#fasady">цвету</a> или <a href="#tehnika">технике</a>.</p>
     <p class="soft who">Заявки принимает студия «Мастер»: «Твоя кухня» – сайт из её портфолио.</p>
@@ -295,7 +295,7 @@ function draw(){
   var pc=L/MAX*100;$('strip').style.width=pc+'%';$('strip').style.setProperty('--m',$('rl').clientWidth/6+'px');
   $('box').style.left='calc('+pc+'% - 58px)';
   var a='';for(i=1;i<=5;i++)if(i*$('rl').clientWidth/6+34<=pc/100*$('rl').clientWidth-58)a+='<span class="num" style="left:'+i*100/6+'%">'+i+' м</span>';$('nums').innerHTML=a;
-  $('lenT').textContent='Стена '+(L/100).toFixed(1).replace('.',',')+' м';len.setAttribute('aria-valuetext',(L/100).toFixed(1).replace('.',',')+' метра');
+  $('lenT').textContent='Стена примерно '+(L/100).toFixed(1).replace('.',',')+' м';len.setAttribute('aria-valuetext',(L/100).toFixed(1).replace('.',',')+' метра');
   $('sum').textContent='от '+n(Math.round(L*m.p/100/1000)*1000)+' ₽';
   $('rest').textContent=!rest?'Стена делится на шкафы ровно, без остатка.':rest<20?'Лишние '+rest+' см закроем планкой в цвет фасада.':rest<40?'Лишние '+rest+' см не пропадут: встанет выдвижная бутылочница.':'Лишние '+rest+' см не пропадут: сделаем узкий шкаф для противней.';
 }
@@ -307,24 +307,24 @@ $('teh').addEventListener('change',teh);teh();
 var T=['Фисташковый. Эмаль, матовая. Спокойный цвет, с которым кухня кажется солнечной даже зимой.','Белый. Эмаль, матовая. Маленькая кухня с ним выглядит просторнее.','Дуб. Настоящий шпон под маслом, рисунок у каждой дверцы свой.','Синий. Эмаль или плёнка. Хорош с белой плиткой и латунью.'];
 var B=[].slice.call(document.querySelectorAll('#sw button')),P=[].slice.call(document.querySelectorAll('.pics img'));$('swT').textContent=T[0];
 B.forEach(function(b,i){b.addEventListener('click',function(){B.forEach(function(x,j){x.setAttribute('aria-pressed',i===j);P[j].classList.toggle('on',i===j)});$('swT').textContent=T[i]})});
-var N=['плёнка','эмаль','шпон дуба'],CV=['фисташковый цвет','белый цвет','цвет дуба','синий цвет'],cvet=-1;
+var N=['плёнка','эмаль','шпон дуба'],CV=['фисташковый цвет','белый цвет','цвет дуба','синий цвет'],cvet=-1,merili=false;
 function zakaz(){
   var L=+len.value,m=+document.querySelector('#mat input:checked').value,on=K.filter(function(k){return k.checked}).map(function(k){return k.value});
-  var r=[['Стена',(L/100).toFixed(1).replace('.',',')+' м'],['Фасады',N[m]],['Цена',$('sum').textContent],['Техника',on.length?'привезти и установить '+on.join(', '):'покупаю отдельно']];
+  var r=[['Стена',merili?'примерно '+(L/100).toFixed(1).replace('.',',')+' м':'измерит замерщик'],['Фасады',N[m]]].concat(merili?[['Цена',$('sum').textContent]]:[],[['Техника',on.length?'привезти и установить '+on.join(', '):'покупаю отдельно']]);
   if(cvet>=0)r.splice(2,0,['Нравится',CV[cvet]]);
   $('spec').innerHTML=r.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('');
-  var z=$('zlink');if(z)z.href='https://irinamaster.com/kuhnya?l='+L+'&m='+m+(cvet>=0?'&c='+cvet:'')+'&t='+K.map(function(k){return k.checked?1:0}).join('')+'#zayavka';
+  var z=$('zlink');if(z)z.href='https://irinamaster.com/kuhnya?'+(merili?'l='+L+'&':'')+'m='+m+(cvet>=0?'&c='+cvet:'')+'&t='+K.map(function(k){return k.checked?1:0}).join('')+'#zayavka';
   window.kuhnyaZakaz=r.map(function(x){return x[0]+': '+x[1]}).join('. ')+'.';
   document.dispatchEvent(new Event('kuhnya'));
 }
 var q=new URLSearchParams(location.search),ql=+q.get('l'),qm=q.get('m'),qc=q.get('c'),qt=q.get('t')||'';
-if(ql>=180&&ql<=600)len.value=ql;
+if(ql>=180&&ql<=600){len.value=ql;merili=true}
 if(/^[012]$/.test(qm))document.querySelectorAll('#mat input')[+qm].checked=true;
 K.forEach(function(k,i){if(qt[i]==='1')k.checked=true});
 B.forEach(function(b,i){b.addEventListener('click',function(){cvet=i;zakaz()})});
 if(/^[0-3]$/.test(qc))B[+qc].click();
 draw();teh();zakaz();
-len.addEventListener('input',zakaz);$('mat').addEventListener('change',zakaz);$('teh').addEventListener('change',zakaz);
+len.addEventListener('input',function(){merili=true;zakaz()});$('mat').addEventListener('change',zakaz);$('teh').addEventListener('change',zakaz);
 function pole(v){return v.target.closest&&v.target.closest('input,textarea')}
 ['contextmenu','dragstart','copy','cut'].forEach(function(e){document.addEventListener(e,function(v){if(!pole(v))v.preventDefault()})});
 document.addEventListener('keydown',function(e){if(!pole(e)&&(e.ctrlKey||e.metaKey)&&'cxsua'.indexOf(e.key.toLowerCase())>-1)e.preventDefault()});
